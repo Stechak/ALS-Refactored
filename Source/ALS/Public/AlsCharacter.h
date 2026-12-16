@@ -309,7 +309,11 @@ protected:
 private:
 	void RefreshGait();
 
-	FGameplayTag CalculateMaxAllowedGait() const;
+protected:
+	// Archrune: virtual, so a character can cap its gait (the hero walks while crouching, crawling, in snow, carrying).
+	virtual FGameplayTag CalculateMaxAllowedGait() const;
+
+private:
 
 	FGameplayTag CalculateActualGait(FGameplayTag MaxAllowedGait) const;
 

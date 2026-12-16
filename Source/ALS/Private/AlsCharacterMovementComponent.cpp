@@ -1002,6 +1002,12 @@ void UAlsCharacterMovementComponent::RefreshGroundedMovementSettings()
 		MaxWalkSpeed = GaitSettings.RunForwardSpeed;
 	}
 
+	// Archrune: a pace set from outside (a crawl, deep snow).
+	if (MaxSpeedLimit > 0.0f)
+	{
+		MaxWalkSpeed = FMath::Min(MaxWalkSpeed, MaxSpeedLimit);
+	}
+
 	MaxWalkSpeedCrouched = MaxWalkSpeed;
 
 	// Get acceleration, deceleration and ground friction using a curve. This
@@ -1016,6 +1022,14 @@ void UAlsCharacterMovementComponent::RefreshGroundedMovementSettings()
 		MaxAccelerationWalking = AccelerationAndDecelerationAndGroundFrictionCurves[0].Eval(GaitAmount);
 		BrakingDecelerationWalking = AccelerationAndDecelerationAndGroundFrictionCurves[1].Eval(GaitAmount);
 		GroundFriction = AccelerationAndDecelerationAndGroundFrictionCurves[2].Eval(GaitAmount);
+	}
+
+	// Archrune: less grip (ice).
+	if (TractionScale < 1.0f)
+	{
+		MaxAccelerationWalking *= 0.35f + 0.65f * TractionScale;
+		BrakingDecelerationWalking *= TractionScale;
+		GroundFriction *= TractionScale;
 	}
 }
 

@@ -214,6 +214,14 @@ private:
 	void RefreshGroundedMovementSettings();
 
 public:
+	// Archrune: grip on the ground, 0-1. Scales the friction, braking and (less) acceleration that the gait curve gives, which are reset
+	// every walking step, so setting them directly does nothing (ice).
+	float TractionScale{1.0f};
+
+	// Archrune: a cap on the ground speed (cm/s; 0 = none) that every gait respects, for a pace an animation sets (a crawl, deep snow).
+	// ALS resets the speed from its gait settings every walking step, so setting the speed directly does nothing.
+	float MaxSpeedLimit{0.0f};
+
 	void SetMovementModeLocked(bool bNewMovementModeLocked);
 
 	void SetInputBlocked(bool bNewInputBlocked);
